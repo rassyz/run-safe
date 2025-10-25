@@ -1,0 +1,145 @@
+# =======================================================
+# 🔒 GITIGNORE UNTUK PROYEK RunSafeAI
+# FastAPI (backend) + PostgreSQL (Docker) + Flutter (mobile)
+# =======================================================
+
+# ---------------------------
+# 🐍 PYTHON / FASTAPI
+# ---------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+*.log
+*.pid
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+env/
+ENV/
+
+# Cache dan build
+*.egg-info/
+.eggs/
+dist/
+build/
+.cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Alembic migrations cache (optional)
+alembic/__pycache__/
+alembic/versions/__pycache__/
+
+# ---------------------------
+# ⚙️ DOCKER & DEPLOYMENT
+# ---------------------------
+# Jangan upload file environment atau volume
+.env
+docker-compose.override.yml
+docker-compose.dev.yml
+
+# Docker build cache
+**/.dockerignore
+**/.env
+**/Dockerfile~
+**/Dockerfile.backup
+**/Dockerfile.old
+**/.DS_Store
+
+# Volume data
+postgres_data/
+database/*.sql
+*.tar
+*.dump
+
+# ---------------------------
+# 🧩 BACKEND (FASTAPI)
+# ---------------------------
+backend/__pycache__/
+backend/.pytest_cache/
+backend/app/__pycache__/
+backend/app/**/*.pyc
+backend/tests/__pycache__/
+
+# Logs
+backend/*.log
+backend/app/*.log
+
+# ---------------------------
+# 📱 FLUTTER / MOBILE
+# ---------------------------
+# Flutter build output
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/.pub-cache/
+mobile/.pub/
+mobile/ios/Flutter/.last_build_id
+mobile/pubspec.lock
+
+# Generated iOS/Android files
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/local.properties
+mobile/android/key.properties
+mobile/ios/Pods/
+mobile/ios/Runner.xcworkspace/
+mobile/ios/build/
+
+# IDE specific
+mobile/.idea/
+mobile/.vscode/
+mobile/.metadata
+mobile/.flutter-plugins
+
+# ---------------------------
+# 💻 EDITOR & OS FILES
+# ---------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# ---------------------------
+# 🔐 SECURITY
+# ---------------------------
+# Jangan pernah commit file sensitif
+*.pem
+*.key
+*.crt
+*.p12
+*.keystore
+*.jks
+*.pfx
+*.der
+*.csr
+
+# ---------------------------
+# 🧪 TEST & DEV FILES
+# ---------------------------
+tests/
+notebooks/
+debug.log
+local_test.py
+temp/
+tmp/
+
+# ---------------------------
+# 📊 MISC
+# ---------------------------
+# Jupyter & cache
+.ipynb_checkpoints/
+__MACOSX/
