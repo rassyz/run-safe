@@ -101,7 +101,7 @@ def get_training_history(user_id: int, db: Session = Depends(database.get_db)):
     trainings = (
         db.query(models.Training)
         .filter(models.Training.user_id == user_id)
-        .order_by(models.Training.date.asc())
+        .order_by(models.Training.created_at.asc())
         .all()
     )
     if not trainings:
