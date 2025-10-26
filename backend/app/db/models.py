@@ -1,7 +1,6 @@
-from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey
+from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey, func 
 from sqlalchemy.orm import relationship
 from app.db.database import Base
-from datetime import datetime
 
 class User(Base):
     __tablename__ = "users"
@@ -23,6 +22,6 @@ class Training(Base):
     distance = Column(Float)
     duration = Column(Float)
     intensity = Column(Float)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     user = relationship("User", back_populates="trainings")

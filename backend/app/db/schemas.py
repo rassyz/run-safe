@@ -2,6 +2,7 @@ from pydantic import BaseModel
 from typing import List, Optional
 from datetime import datetime
 
+
 class TrainingBase(BaseModel):
     distance: float
     duration: float
